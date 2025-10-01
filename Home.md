@@ -34,3 +34,59 @@ Usabilidad (UX / Accesibilidad básica)
 -   Mejorar **contraste** y foco de teclado; añadir `:focus` en botones/enlaces y **skip link**.
 
 -   WCAG: textos alternativos/`aria-label` para íconos (Font Awesome) y roles en la nav.
+
+* * * * *
+
+Compatibilidad
+==============
+
+**Lo que sí cumples**
+
+-   **HTML/CSS estándar, sin APIs experimentales**
+
+    -   **Dónde:** plantillas y `styles.css` (Flexbox, tipografías Google Fonts).
+
+    -   **Cómo se ve:** funciona en navegadores modernos (Chrome/Firefox/Edge/Safari).
+
+-   **Entregables estáticos bien configurados**
+
+    -   **Dónde:** `senelit/settings.py` → `STATIC_URL`, `STATIC_ROOT`.
+
+    -   **Cómo se ve:** permite `collectstatic` para despliegues (Heroku/Render).
+
+**Mejorar (compatibilidad)**
+
+-   Añadir **atributos de `lang="es"`** ya está, bien; considera `dir` si añades idiomas RTL.
+
+-   Evitar dependencia fuerte de CDNs (Font Awesome/Google Fonts) para entornos sin internet --- sirve un **fallback** local.
+
+* * * * *
+
+Rendimiento
+===========
+
+**Lo que sí cumples**
+
+-   **Reducción de N+1 en favoritos**
+
+    -   **Dónde:** `myapp/views.py` → `favorite_list()` usa `Favorite.objects.select_related('service')`.
+
+    -   **Cómo se ve:** menos consultas al renderizar la lista de favoritos.
+
+-   **Canalización de estáticos lista**
+
+    -   **Dónde:** `settings.py` (`STATIC_ROOT`).
+
+    -   **Cómo se ve:** puedes minificar/hashear y servir desde CDN/servidor de estáticos en producción.
+
+**Mejorar (rendimiento)**
+
+-   **Paginación** en `service_list` y `favorites` (listas pueden crecer).
+
+-   **Compresión y cacheo**: activar `WhiteNoise` o servidor de estáticos con `Cache-Control`/GZIP/Brotli.
+
+-   **Minificar/Criticar CSS** (el CSS es único y grande; podrías cargar solo lo necesario por vista).
+
+-   **Defer/async** a JS inline y mover scripts al final del body.
+
+-   **Preload** de fuentes o usar `font-display: swap`.
