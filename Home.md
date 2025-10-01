@@ -90,3 +90,30 @@ Rendimiento
 -   **Defer/async** a JS inline y mover scripts al final del body.
 
 -   **Preload** de fuentes o usar `font-display: swap`.
+
+* * * * *
+
+Seguridad
+=========
+
+**Lo que sí cumples**
+
+-   **Protección CSRF**
+
+    -   **Dónde:** formularios (`{% csrf_token %}` en `create_service.html`, `signup.html`, `service_detail.html`) y **AJAX**
+
+        -   `service_detail.html` y `favorites.html` traen el token con `getCookie('csrftoken')` y lo envían en `X-CSRFToken`.
+
+    -   **Cómo se ve:** POSTs (calificar, favoritos) quedan cubiertos contra CSRF.
+
+-   **ORM de Django**
+
+    -   **Dónde:** `myapp/views.py` y `myapp/models.py`.
+
+    -   **Cómo se ve:** consultas parametrizadas → **mitiga SQL Injection**.
+
+-   **Autenticación estándar Django**
+
+    -   **Dónde:** `signup_view` (usa `UserCreationForm` y `login()`), rutas `login`/`logout` en `myapp/urls.py`.
+
+    -   **Cómo se ve:** registro e inicio/cierre de sesión seguros por defecto.
